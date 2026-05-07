@@ -1,0 +1,38 @@
+[
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/audio_manager.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/audio_manager.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/audio_manager.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/audio_manager.cpp.o"
+},
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/ball.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/ball.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/ball.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/ball.cpp.o"
+},
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/game.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/game.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/game.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/game.cpp.o"
+},
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/main.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/main.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/main.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/text_renderer.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/text_renderer.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/text_renderer.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/text_renderer.cpp.o"
+},
+{
+  "directory": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build",
+  "command": "/usr/bin/c++ -DGL_SILENCE_DEPRECATION -I/Library/Frameworks/Mono.framework/Headers -I/opt/homebrew/include/freetype2 -I/opt/homebrew/Cellar/sdl2/2.32.10/include -I/opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/sdl2/2.32.10/include/SDL2 -isystem /opt/homebrew/include -std=gnu++17 -arch arm64 -F/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/System/Library/Frameworks  -o CMakeFiles/GoingBall3D.dir/src/track.cpp.o -c /Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/track.cpp",
+  "file": "/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/src/track.cpp",
+  "output": "CMakeFiles/GoingBall3D.dir/src/track.cpp.o"
+}
+]

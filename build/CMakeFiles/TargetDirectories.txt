@@ -1,0 +1,3 @@
+/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build/CMakeFiles/GoingBall3D.dir
+/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build/CMakeFiles/edit_cache.dir
+/Users/muhammadi/Documents/GitHub/bcg601-going-ball-3d/build/CMakeFiles/rebuild_cache.dir
