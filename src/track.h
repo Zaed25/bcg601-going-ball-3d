@@ -69,6 +69,7 @@ public:
 
     void init();
     void generate(int numSegments = 30);
+    void updateStreaming(float playerZ);
     void render(Shader& shader, float time);
     void cleanup();
 
@@ -76,6 +77,12 @@ public:
     int getSegmentAt(float x, float z) const;
 
 private:
+    float nextSegmentZ = 0.0f;   // Start Z for the next generated segment
+    float currentTrackX = 0.0f;  // Running lateral offset used for track curves
+    int generatedCount = 0;      // Total number of generated segments so far
+
+    void appendSegment();
+    void trimOldSegments(float playerZ);
     void createCubeMesh();
     void createCoinMesh();
 };

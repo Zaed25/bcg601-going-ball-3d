@@ -140,80 +140,108 @@ void Track::init()
 void Track::generate(int numSegments)
 {
     segments.clear();
-
-    float z = 0.0f;     // Current Z position along the track
-    float x = 0.0f;     // Current X offset (for curves)
+    nextSegmentZ = 0.0f;
+    currentTrackX = 0.0f;
+    generatedCount = 0;
 
     for (int i = 0; i < numSegments; ++i) {
-        TrackSegment seg;
-        seg.width  = 6.0f;
-        seg.length = 20.0f;
-        seg.height = 1.0f;
-
-        // ── Slight lateral curves after first few segments ───
-        // Keep offsets small (±1 per step, max ±4) so the track stays
-        // mostly forward-scrolling and items remain visible.
-        if (i > 3 && rand() % 4 == 0) {
-            float shift = ((rand() % 3) - 1) * 1.0f;   // −1, 0, or +1
-            x += shift;
-            if (x >  4.0f) x =  4.0f;
-            if (x < -4.0f) x = -4.0f;
-        }
-
-        seg.position = glm::vec3(x, 0.0f, z + seg.length * 0.5f);
-
-        // ── Place obstacles (red cubes) on some segments ────
-        if (i > 1 && rand() % 2 == 0) {   // 50% chance (was 33%)
-            Obstacle obs;
-            // Place on left, center, or right third of the track
-            float laneOffset = ((rand() % 3) - 1) * 1.8f;
-            obs.position = glm::vec3(
-                x + laneOffset,
-                seg.position.y + seg.height * 0.5f + 0.8f,   // On top of track
-                seg.position.z + ((rand() % 10) - 5) * 1.0f  // Random Z within segment
-            );
-            obs.halfExtents = glm::vec3(0.8f, 0.8f, 0.8f);   // Bigger cubes
-            seg.obstacles.push_back(obs);
-
-            // Sometimes add a second obstacle to narrow the passage
-            if (rand() % 3 == 0) {
-                Obstacle obs2;
-                float lane2 = laneOffset > 0 ? laneOffset - 3.6f : laneOffset + 3.6f;
-                obs2.position = glm::vec3(
-                    x + lane2,
-                    seg.position.y + seg.height * 0.5f + 0.8f,
-                    obs.position.z
-                );
-                obs2.halfExtents = glm::vec3(0.8f, 0.8f, 0.8f);
-                seg.obstacles.push_back(obs2);
-            }
-        }
-
-        // ── Place collectibles (coins) on most segments ────
-        if (i > 0 && rand() % 3 != 0) {   // ~66% chance (was 50%)
-            int numCoins = 2 + rand() % 3;   // 2-4 coins per segment
-            for (int c = 0; c < numCoins; ++c) {
-                Collectible col;
-                col.position = glm::vec3(
-                    x + ((rand() % 5) - 2) * 0.8f,
-                    seg.position.y + seg.height * 0.5f + 1.2f,  // Floating above track
-                    seg.position.z + ((rand() % 14) - 7) * 1.0f
-                );
-                col.radius = 0.5f;   // Slightly larger for visibility
-                col.collected = false;
-                seg.collectibles.push_back(col);
-            }
-        }
-
-        segments.push_back(seg);
-
-        // ── Gap between segments (fall zone) ────────────────
-        float gap = 0.0f;
-        if (i > 3 && rand() % 5 == 0) {
-            gap = 2.5f + (rand() % 3);   // Gap of 2.5 to 4.5 units
-        }
-        z += seg.length + gap;
+        appendSegment();
     }
+}
+
+void Track::appendSegment()
+{
+    TrackSegment seg;
+    seg.width  = 6.0f;
+    seg.length = 20.0f;
+    seg.height = 1.0f;
+
+    // ── Slight lateral curves after first few segments ──────
+    // Keep offsets small (±1 per step, max ±4) so the track stays
+    // mostly forward-scrolling and items remain visible.
+    if (generatedCount > 3 && rand() % 4 == 0) {
+        float shift = ((rand() % 3) - 1) * 1.0f;   // −1, 0, or +1
+        currentTrackX += shift;
+        if (currentTrackX >  4.0f) currentTrackX =  4.0f;
+        if (currentTrackX < -4.0f) currentTrackX = -4.0f;
+    }
+
+    seg.position = glm::vec3(currentTrackX, 0.0f, nextSegmentZ + seg.length * 0.5f);
+
+    // ── Place obstacles (red cubes) on some segments ────────
+    if (generatedCount > 1 && rand() % 2 == 0) {
+        Obstacle obs;
+        // Place on left, center, or right third of the track
+        float laneOffset = ((rand() % 3) - 1) * 1.8f;
+        obs.position = glm::vec3(
+            currentTrackX + laneOffset,
+            seg.position.y + seg.height * 0.5f + 0.8f,
+            seg.position.z + ((rand() % 10) - 5) * 1.0f
+        );
+        obs.halfExtents = glm::vec3(0.8f, 0.8f, 0.8f);
+        seg.obstacles.push_back(obs);
+
+        // Sometimes add a second obstacle to narrow the passage
+        if (rand() % 3 == 0) {
+            Obstacle obs2;
+            float lane2 = laneOffset > 0 ? laneOffset - 3.6f : laneOffset + 3.6f;
+            obs2.position = glm::vec3(
+                currentTrackX + lane2,
+                seg.position.y + seg.height * 0.5f + 0.8f,
+                obs.position.z
+            );
+            obs2.halfExtents = glm::vec3(0.8f, 0.8f, 0.8f);
+            seg.obstacles.push_back(obs2);
+        }
+    }
+
+    // ── Place collectibles (coins) on most segments ─────────
+    if (generatedCount > 0 && rand() % 3 != 0) {
+        int numCoins = 2 + rand() % 3;
+        for (int c = 0; c < numCoins; ++c) {
+            Collectible col;
+            col.position = glm::vec3(
+                currentTrackX + ((rand() % 5) - 2) * 0.8f,
+                seg.position.y + seg.height * 0.5f + 1.2f,
+                seg.position.z + ((rand() % 14) - 7) * 1.0f
+            );
+            col.radius = 0.5f;
+            col.collected = false;
+            seg.collectibles.push_back(col);
+        }
+    }
+
+    segments.push_back(seg);
+    ++generatedCount;
+
+    // ── Gap between segments (fall zone) ────────────────────
+    float gap = 0.0f;
+    if (generatedCount > 3 && rand() % 5 == 0) {
+        gap = 2.5f + (rand() % 3);
+    }
+    nextSegmentZ += seg.length + gap;
+}
+
+void Track::trimOldSegments(float playerZ)
+{
+    const float keepBehindDistance = 35.0f;
+    while (!segments.empty()) {
+        const TrackSegment& front = segments.front();
+        float backEdge = front.position.z + front.length * 0.5f;
+        if (backEdge >= playerZ - keepBehindDistance) break;
+        segments.erase(segments.begin());
+    }
+}
+
+void Track::updateStreaming(float playerZ)
+{
+    const float generateAheadDistance = 180.0f;
+    while (segments.empty() ||
+           segments.back().position.z + segments.back().length * 0.5f < playerZ + generateAheadDistance) {
+        appendSegment();
+    }
+
+    trimOldSegments(playerZ);
 }
 
 // ============================================================

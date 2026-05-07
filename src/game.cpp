@@ -10,6 +10,7 @@
 #include "game.h"
 
 #include <glm/gtc/matrix_transform.hpp>
+#include <algorithm>
 #include <iostream>
 #include <cmath>
 #include <string>
@@ -76,7 +77,7 @@ void Game::init(GLFWwindow* win, int width, int height)
     // ── Initialize entities ─────────────────────────────────
     ball.init();
     track.init();
-    track.generate(40);   // Generate 40 segments
+    track.generate(12);   // Seed the endless runner with an initial chunk
 
     // ── Sky background (empty VAO for fullscreen triangle) ──
     glGenVertexArrays(1, &skyVAO);
@@ -151,15 +152,18 @@ void Game::processInput(float dt)
                 lr = 1.0f;
             }
 
+            // Endless mode ramps the base speed up over time.
+            float baseSpeed = std::min(12.0f + gameTime * 0.35f, 24.0f);
+
             // Speed boost / slow down
             if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS ||
                 glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) {
-                ball.forwardSpeed = 18.0f;   // Boost
+                ball.forwardSpeed = baseSpeed + 4.5f;
             } else if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS ||
                        glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) {
-                ball.forwardSpeed = 6.0f;    // Slow
+                ball.forwardSpeed = std::max(7.0f, baseSpeed - 4.0f);
             } else {
-                ball.forwardSpeed = 12.0f;   // Normal
+                ball.forwardSpeed = baseSpeed;
             }
 
             if (jumpDown && !jumpKeyWasDown) {
@@ -191,6 +195,7 @@ void Game::update(float dt)
     if (state != GameState::PLAYING) return;
 
     gameTime += dt;
+    track.updateStreaming(ball.position.z);
 
     // ── Track collision: land on segments, or drop if none exist ─────
     int segIdx = track.getSegmentAt(ball.position.x, ball.position.z);
@@ -267,7 +272,7 @@ void Game::checkCollisions()
 void Game::resetGame()
 {
     ball.reset();
-    track.generate(40);
+    track.generate(12);
     camera.position = glm::vec3(0.0f, 8.0f, -12.0f);
     camera.target   = glm::vec3(0.0f, 0.0f, 5.0f);
     score = 0;
@@ -371,6 +376,12 @@ void Game::renderUI()
                 (screenWidth - tw) * 0.5f, screenHeight * 0.65f,
                 1.2f, glm::vec3(0.1f, 0.85f, 0.95f));
 
+            std::string mode = "ENDLESS MODE";
+            float mw = textRenderer.measureWidth(mode, 0.5f);
+            textRenderer.renderText(textShader, mode,
+                (screenWidth - mw) * 0.5f, screenHeight * 0.54f,
+                0.5f, glm::vec3(1.0f, 0.84f, 0.0f));
+
             // ── Instruction ─────────────────────────────────
             std::string instr = "Press ENTER to Start";
             float iw = textRenderer.measureWidth(instr, 0.6f);
@@ -381,7 +392,7 @@ void Game::renderUI()
                 0.6f, glm::vec3(1.0f, 1.0f, 1.0f) * alpha);
 
             // ── Controls info ───────────────────────────────
-            std::string ctrl = "A/D or Arrow Keys Move  |  W/S Speed  |  SPACE Jump";
+            std::string ctrl = "A/D or Arrows Move  |  W/S Adjust Speed  |  SPACE Jump";
             float cw = textRenderer.measureWidth(ctrl, 0.35f);
             textRenderer.renderText(textShader, ctrl,
                 (screenWidth - cw) * 0.5f, screenHeight * 0.25f,
@@ -395,6 +406,12 @@ void Game::renderUI()
             textRenderer.renderText(textShader, scoreStr,
                 25.0f, screenHeight - 50.0f,
                 0.6f, glm::vec3(1.0f, 0.84f, 0.0f));
+
+            int speedDisplay = (int)std::round(ball.forwardSpeed);
+            std::string speedStr = "Speed: " + std::to_string(speedDisplay);
+            textRenderer.renderText(textShader, speedStr,
+                25.0f, screenHeight - 90.0f,
+                0.45f, glm::vec3(0.75f, 0.9f, 1.0f));
             break;
         }
 
