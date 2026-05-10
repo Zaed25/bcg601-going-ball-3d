@@ -392,6 +392,21 @@ void Game::renderUI() {
     textRenderer.renderText(textShader, ctrl, (screenWidth - cw) * 0.5f,
                             screenHeight * 0.25f, 0.35f,
                             glm::vec3(0.7f, 0.7f, 0.7f));
+
+    // ── Student Names ───────────────────────────────
+    float nameScale = 1.0f;
+    float gap = 55.0f; // Increased gap to match the larger text size
+    float startY = 220.0f; // Moved startY higher so bottom names don't get cut off
+    glm::vec3 nameColor = glm::vec3(0.5f, 0.9f, 1.0f);
+
+    textRenderer.renderText(textShader, "أحمد أبو حمزة ahmad_193290_C4", 25.0f,
+                            startY, nameScale, nameColor);
+    textRenderer.renderText(textShader, "محمد طارق النحاس mhd_tarek_162575_C4",
+                            25.0f, startY - gap, nameScale, nameColor);
+    textRenderer.renderText(textShader, "محمد زيد النحاس mhd_zaid_211096_C4",
+                            25.0f, startY - 2.0f * gap, nameScale, nameColor);
+    textRenderer.renderText(textShader, "علي خانم ali_202466_C3", 25.0f,
+                            startY - 3.0f * gap, nameScale, nameColor);
     break;
   }
 
